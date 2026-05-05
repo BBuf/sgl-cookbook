@@ -84,7 +84,6 @@ const KimiK26ConfigGenerator = () => {
       const modelName = `${this.modelFamily}/Kimi-K2.6`;
       const hwConfig = this.modelConfigs[hardware];
       const tpValue = hwConfig.tp;
-      const isGBPlatform = hardware === 'gb200' || hardware === 'gb300';
       const dpValue = tpValue;
 
       let cmd = '';
@@ -103,9 +102,7 @@ const KimiK26ConfigGenerator = () => {
       cmd += ' \\\n  --trust-remote-code';
 
       if (values.dpattention === 'enabled') {
-        if (!isGBPlatform) {
-          cmd += ` \\\n  --dp ${dpValue}`;
-        }
+        cmd += ` \\\n  --dp ${dpValue}`;
         cmd += ` \\\n  --enable-dp-attention`;
       }
 
