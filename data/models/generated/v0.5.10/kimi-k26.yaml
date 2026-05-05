@@ -125,7 +125,7 @@ families:
           engine:
             env_vars: {}
             tp: 4
-            dp: 4
+            dp: null
             ep: null
             enable_dp_attention: null
             extra_args:
@@ -141,7 +141,7 @@ families:
           engine:
             env_vars: {}
             tp: 4
-            dp: 4
+            dp: null
             ep: null
             enable_dp_attention: true
             extra_args:
@@ -159,7 +159,7 @@ families:
           engine:
             env_vars: {}
             tp: 4
-            dp: 4
+            dp: null
             ep: null
             enable_dp_attention: null
             extra_args:
@@ -175,7 +175,7 @@ families:
           engine:
             env_vars: {}
             tp: 4
-            dp: 4
+            dp: null
             ep: null
             enable_dp_attention: true
             extra_args:
