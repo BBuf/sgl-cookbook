@@ -6,6 +6,7 @@ vendor: qwen
 defaults:
   hardware:
     B200: { tp: 1 }
+    B300: { tp: 1 }
     H200: { tp: 1 }
     H100: { tp: 1 }
   configurations:

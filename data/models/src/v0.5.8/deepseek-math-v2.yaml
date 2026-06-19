@@ -10,7 +10,26 @@ vendor: deepseek-ai
 defaults:
   hardware:
     B200: { tp: 8 }
-    B300: { tp: 8 }
+    B300:
+      tp: 8
+      configurations:
+        - name: default
+          nodes: single
+          optimization: balanced
+          extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+        - name: high-throughput-dp
+          nodes: single
+          optimization: high-throughput
+          dp: 8
+          enable_dp_attention: true
+          extra_args:
+            - --attention-backend
+            - flashinfer
   configurations:
     - name: default
       nodes: single

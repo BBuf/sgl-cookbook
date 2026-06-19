@@ -6,6 +6,27 @@ vendor: wan-ai
 defaults:
   hardware:
     B200: { tp: 1 }
+    B300:
+      tp: 1
+      configurations:
+        - name: default
+          nodes: single
+          optimization: balanced
+          quantization: bf16
+          tp: 1
+        - name: sequence-parallel
+          nodes: single
+          optimization: high-throughput
+          quantization: bf16
+          tp: 2
+          extra_args:
+            - --num-gpus
+            - "8"
+            - --sp-degree
+            - "2"
+            - --ulysses-degree
+            - "2"
+            - --enable-cfg-parallel
     H200: { tp: 1 }
   configurations:
     - name: default

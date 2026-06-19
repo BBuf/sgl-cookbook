@@ -4,6 +4,7 @@
 # GPU requirements:
 #   H200: tp=8
 #   B200: tp=8
+#   B300: tp=8
 #   GB200: tp=4
 #   GB300: tp=4
 #   MI355X: tp=8
@@ -14,6 +15,7 @@ defaults:
   hardware:
     H200: { tp: 8 }
     B200: { tp: 8 }
+    B300: { tp: 8, extra_args: ["--attention-backend", "flashinfer"] }
     GB200: { tp: 4 }
     GB300: { tp: 4 }
     MI355X: { tp: 8 }
@@ -40,6 +42,11 @@ families:
             tp: 8
           B200:
             tp: 8
+          B300:
+            tp: 8
+            extra_args:
+              - --attention-backend
+              - flashinfer
           GB200:
             tp: 4
           GB300:

@@ -152,6 +152,93 @@ families:
             - '4'
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: high-throughput-dp
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: 8
+            ep: null
+            enable_dp_attention: true
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
+        - name: high-throughput-ep
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 8
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: speculative-mtp
+          attributes:
+            nodes: single
+            optimization: low-latency
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - '3'
+            - --speculative-eagle-topk
+            - '1'
+            - --speculative-num-draft-tokens
+            - '4'
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
   - name: DeepSeek-V3.2-Exp
     model_path: deepseek-ai/DeepSeek-V3.2-Exp
     attributes:
@@ -299,6 +386,93 @@ families:
             - '1'
             - --speculative-num-draft-tokens
             - '4'
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: high-throughput-dp
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: 8
+            ep: null
+            enable_dp_attention: true
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
+        - name: high-throughput-ep
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 8
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: speculative-mtp
+          attributes:
+            nodes: single
+            optimization: low-latency
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - '3'
+            - --speculative-eagle-topk
+            - '1'
+            - --speculative-num-draft-tokens
+            - '4'
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
           prefill: null
           decode: null
   - name: DeepSeek-V3.2-Speciale
@@ -450,6 +624,93 @@ families:
             - '4'
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: high-throughput-dp
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: 8
+            ep: null
+            enable_dp_attention: true
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
+        - name: high-throughput-ep
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 8
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: speculative-mtp
+          attributes:
+            nodes: single
+            optimization: low-latency
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - '3'
+            - --speculative-eagle-topk
+            - '1'
+            - --speculative-num-draft-tokens
+            - '4'
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
   - name: DeepSeek-V3.2-NVFP4
     model_path: nvidia/DeepSeek-V3.2-NVFP4
     attributes:
@@ -535,5 +796,106 @@ families:
             - '1'
             - --speculative-num-draft-tokens
             - '4'
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: nvfp4
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 4
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --disable-flashinfer-autotune
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: high-throughput-dp
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: nvfp4
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 4
+            dp: 4
+            ep: null
+            enable_dp_attention: true
+            extra_args:
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --disable-flashinfer-autotune
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
+        - name: high-throughput-ep
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: nvfp4
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 4
+            dp: null
+            ep: 4
+            enable_dp_attention: null
+            extra_args:
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --disable-flashinfer-autotune
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+          prefill: null
+          decode: null
+        - name: speculative-mtp
+          attributes:
+            nodes: single
+            optimization: low-latency
+            quantization: nvfp4
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 4
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --disable-flashinfer-autotune
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - '3'
+            - --speculative-eagle-topk
+            - '1'
+            - --speculative-num-draft-tokens
+            - '4'
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
+            - --mem-fraction-static
+            - '0.85'
           prefill: null
           decode: null

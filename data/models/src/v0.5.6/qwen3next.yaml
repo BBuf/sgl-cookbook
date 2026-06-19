@@ -8,6 +8,30 @@ defaults:
     H100: { tp: 4 }
     H200: { tp: 2 }
     B200: { tp: 2 }
+    B300:
+      tp: 2
+      extra_args:
+        - --attention-backend
+        - flashinfer
+        - --enforce-disable-flashinfer-allreduce-fusion
+      configurations:
+        - name: default
+          nodes: single
+          optimization: balanced
+        - name: speculative-eagle
+          nodes: single
+          optimization: low-latency
+          extra_args:
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - "3"
+            - --speculative-eagle-topk
+            - "1"
+            - --speculative-num-draft-tokens
+            - "4"
+            - --mamba-scheduler-strategy
+            - extra_buffer
   configurations:
     - name: default
       nodes: single

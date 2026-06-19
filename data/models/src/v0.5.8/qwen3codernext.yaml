@@ -8,6 +8,7 @@ defaults:
     H100: { tp: 4 }
     H200: { tp: 2 }
     B200: { tp: 2 }
+    B300: { tp: 2, extra_args: ["--attention-backend", "flashinfer"] }
   configurations:
     - name: default
       nodes: single
@@ -32,3 +33,4 @@ families:
           H100: { tp: 2 }
           H200: { tp: 1 }
           B200: { tp: 1 }
+          B300: { tp: 1 }
