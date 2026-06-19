@@ -66,6 +66,26 @@ families:
             - --trust-remote-code
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --trust-remote-code
+          prefill: null
+          decode: null
   - name: Intern-S1-FP8
     model_path: internlm/Intern-S1-FP8
     attributes:
@@ -90,6 +110,8 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args:
+            - --tokenizer-path
+            - internlm/Intern-S1
             - --trust-remote-code
           prefill: null
           decode: null
@@ -108,6 +130,8 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args:
+            - --tokenizer-path
+            - internlm/Intern-S1
             - --trust-remote-code
           prefill: null
           decode: null
@@ -126,6 +150,30 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args:
+            - --tokenizer-path
+            - internlm/Intern-S1
+            - --trust-remote-code
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 2
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --tokenizer-path
+            - internlm/Intern-S1
             - --trust-remote-code
           prefill: null
           decode: null
@@ -192,6 +240,26 @@ families:
             - --trust-remote-code
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --trust-remote-code
+          prefill: null
+          decode: null
   - name: Intern-S1-mini-FP8
     model_path: internlm/Intern-S1-mini-FP8
     attributes:
@@ -216,6 +284,8 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args:
+            - --tokenizer-path
+            - internlm/Intern-S1-mini
             - --trust-remote-code
           prefill: null
           decode: null
@@ -234,6 +304,8 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args:
+            - --tokenizer-path
+            - internlm/Intern-S1-mini
             - --trust-remote-code
           prefill: null
           decode: null
@@ -252,6 +324,30 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args:
+            - --tokenizer-path
+            - internlm/Intern-S1-mini
+            - --trust-remote-code
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --tokenizer-path
+            - internlm/Intern-S1-mini
             - --trust-remote-code
           prefill: null
           decode: null

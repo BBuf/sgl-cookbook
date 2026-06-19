@@ -63,6 +63,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-235B-A22B-FP8
     model_path: Qwen/Qwen3-235B-A22B-FP8
     attributes:
@@ -121,6 +141,26 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 2
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-235B-A22B-Instruct-2507
@@ -183,6 +223,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-235B-A22B-Instruct-2507-FP8
     model_path: Qwen/Qwen3-235B-A22B-Instruct-2507-FP8
     attributes:
@@ -241,6 +301,26 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 2
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-235B-A22B-Thinking-2507
@@ -303,6 +383,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-235B-A22B-Thinking-2507-FP8
     model_path: Qwen/Qwen3-235B-A22B-Thinking-2507-FP8
     attributes:
@@ -361,6 +461,26 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 2
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-30B-A3B
@@ -423,6 +543,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-30B-A3B-FP8
     model_path: Qwen/Qwen3-30B-A3B-FP8
     attributes:
@@ -481,6 +620,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-30B-A3B-Instruct-2507
@@ -543,6 +701,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-30B-A3B-Instruct-2507-FP8
     model_path: Qwen/Qwen3-30B-A3B-Instruct-2507-FP8
     attributes:
@@ -601,6 +778,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-30B-A3B-Thinking-2507
@@ -663,6 +859,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-30B-A3B-Thinking-2507-FP8
     model_path: Qwen/Qwen3-30B-A3B-Thinking-2507-FP8
     attributes:
@@ -721,6 +936,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-32B
@@ -783,6 +1017,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-32B-FP8
     model_path: Qwen/Qwen3-32B-FP8
     attributes:
@@ -841,6 +1094,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-14B
@@ -903,6 +1175,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-14B-FP8
     model_path: Qwen/Qwen3-14B-FP8
     attributes:
@@ -961,6 +1252,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-8B
@@ -1023,6 +1333,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-8B-FP8
     model_path: Qwen/Qwen3-8B-FP8
     attributes:
@@ -1081,6 +1410,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-4B
@@ -1143,6 +1491,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-4B-FP8
     model_path: Qwen/Qwen3-4B-FP8
     attributes:
@@ -1201,6 +1568,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-4B-Instruct-2507
@@ -1263,6 +1649,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-4B-Instruct-2507-FP8
     model_path: Qwen/Qwen3-4B-Instruct-2507-FP8
     attributes:
@@ -1321,6 +1726,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-4B-Thinking-2507
@@ -1383,6 +1807,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-4B-Thinking-2507-FP8
     model_path: Qwen/Qwen3-4B-Thinking-2507-FP8
     attributes:
@@ -1441,6 +1884,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-1.7B
@@ -1503,6 +1965,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-1.7B-FP8
     model_path: Qwen/Qwen3-1.7B-FP8
     attributes:
@@ -1561,6 +2042,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
   - name: Qwen3-0.6B
@@ -1623,6 +2123,25 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
   - name: Qwen3-0.6B-FP8
     model_path: Qwen/Qwen3-0.6B-FP8
     attributes:
@@ -1681,5 +2200,24 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null

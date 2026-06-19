@@ -8,6 +8,42 @@ defaults:
     H100: { tp: 8 }
     H200: { tp: 8 }
     B200: { tp: 8 }
+    B300:
+      tp: 8
+      extra_args:
+        - --attention-backend
+        - flashinfer
+        - --enforce-disable-flashinfer-allreduce-fusion
+      configurations:
+        - name: default
+          nodes: single
+          optimization: balanced
+        - name: high-throughput-dp
+          nodes: single
+          optimization: high-throughput
+          dp: 8
+          enable_dp_attention: true
+          extra_args:
+            - --cuda-graph-max-bs-decode
+            - "256"
+        - name: high-throughput-ep
+          nodes: single
+          optimization: high-throughput
+          ep: 8
+        - name: speculative-mtp
+          nodes: single
+          optimization: low-latency
+          env_vars:
+            SGLANG_ENABLE_SPEC_V2: "1"
+          extra_args:
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - "3"
+            - --speculative-eagle-topk
+            - "1"
+            - --speculative-num-draft-tokens
+            - "4"
   configurations:
     - name: default
       nodes: single
@@ -51,6 +87,7 @@ families:
         hardware:
           H200: { tp: 8 }
           B200: { tp: 8 }
+          B300: { tp: 8 }
 
       - name: GLM-4.6-FP8
         quantization: fp8

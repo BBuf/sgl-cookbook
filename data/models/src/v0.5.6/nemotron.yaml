@@ -7,6 +7,7 @@ defaults:
   hardware:
     H200: { tp: 1 }
     B200: { tp: 1 }
+    B300: { tp: 1, extra_args: ["--attention-backend", "flashinfer"] }
   configurations:
     - name: default
       nodes: single

@@ -63,6 +63,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-235B-A22B-Instruct-FP8
     model_path: Qwen/Qwen3-VL-235B-A22B-Instruct-FP8
     attributes:
@@ -121,6 +141,26 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 2
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-235B-A22B-Thinking
@@ -183,6 +223,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-235B-A22B-Thinking-FP8
     model_path: Qwen/Qwen3-VL-235B-A22B-Thinking-FP8
     attributes:
@@ -241,6 +301,26 @@ families:
             ep: 2
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 2
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-30B-A3B-Instruct
@@ -303,6 +383,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-30B-A3B-Instruct-FP8
     model_path: Qwen/Qwen3-VL-30B-A3B-Instruct-FP8
     attributes:
@@ -361,6 +461,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-30B-A3B-Thinking
@@ -423,6 +543,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-30B-A3B-Thinking-FP8
     model_path: Qwen/Qwen3-VL-30B-A3B-Thinking-FP8
     attributes:
@@ -481,6 +621,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-32B-Instruct
@@ -543,6 +703,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-32B-Instruct-FP8
     model_path: Qwen/Qwen3-VL-32B-Instruct-FP8
     attributes:
@@ -601,6 +781,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-32B-Thinking
@@ -663,6 +863,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-32B-Thinking-FP8
     model_path: Qwen/Qwen3-VL-32B-Thinking-FP8
     attributes:
@@ -721,6 +941,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-8B-Instruct
@@ -783,6 +1023,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-8B-Instruct-FP8
     model_path: Qwen/Qwen3-VL-8B-Instruct-FP8
     attributes:
@@ -841,6 +1101,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-8B-Thinking
@@ -903,6 +1183,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-8B-Thinking-FP8
     model_path: Qwen/Qwen3-VL-8B-Thinking-FP8
     attributes:
@@ -961,6 +1261,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-4B-Instruct
@@ -1023,6 +1343,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-4B-Instruct-FP8
     model_path: Qwen/Qwen3-VL-4B-Instruct-FP8
     attributes:
@@ -1081,6 +1421,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-4B-Thinking
@@ -1143,6 +1503,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-4B-Thinking-FP8
     model_path: Qwen/Qwen3-VL-4B-Thinking-FP8
     attributes:
@@ -1201,6 +1581,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-2B-Instruct
@@ -1263,6 +1663,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-2B-Instruct-FP8
     model_path: Qwen/Qwen3-VL-2B-Instruct-FP8
     attributes:
@@ -1321,6 +1741,26 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null
   - name: Qwen3-VL-2B-Thinking
@@ -1383,6 +1823,26 @@ families:
             extra_args: []
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+          prefill: null
+          decode: null
   - name: Qwen3-VL-2B-Thinking-FP8
     model_path: Qwen/Qwen3-VL-2B-Thinking-FP8
     attributes:
@@ -1441,5 +1901,25 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args: []
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 1
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
           prefill: null
           decode: null

@@ -58,7 +58,12 @@ families:
             dp: null
             ep: null
             enable_dp_attention: null
-            extra_args: []
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --cuda-graph-backend-prefill
+            - disabled
           prefill: null
           decode: null
         - name: high-throughput-dp
@@ -73,6 +78,8 @@ families:
             dp: 8
             ep: null
             enable_dp_attention: true
-            extra_args: []
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null

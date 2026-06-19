@@ -152,7 +152,9 @@ families:
             dp: null
             ep: null
             enable_dp_attention: null
-            extra_args: []
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
         - name: speculative-eagle
@@ -168,6 +170,8 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args:
+            - --attention-backend
+            - flashinfer
             - --speculative-algorithm
             - EAGLE
             - --speculative-draft-model-path
@@ -245,7 +249,9 @@ families:
             dp: null
             ep: null
             enable_dp_attention: null
-            extra_args: []
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
         - name: speculative-eagle
@@ -261,6 +267,8 @@ families:
             ep: null
             enable_dp_attention: null
             extra_args:
+            - --attention-backend
+            - flashinfer
             - --speculative-algorithm
             - EAGLE
             - --speculative-draft-model-path

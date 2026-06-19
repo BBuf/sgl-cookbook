@@ -90,11 +90,13 @@ families:
           quantized_model_path: null
           engine:
             env_vars: {}
-            tp: 8
+            tp: 4
             dp: null
             ep: null
             enable_dp_attention: null
-            extra_args: []
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
       GB200:

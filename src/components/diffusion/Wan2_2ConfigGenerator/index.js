@@ -11,6 +11,7 @@ const Wan2_2ConfigGenerator = () => {
         title: 'Hardware Platform',
         items: [
           { id: 'b200', label: 'B200', default: true },
+          { id: 'b300', label: 'B300', default: false },
           { id: 'h200', label: 'H200', default: false },
           { id: 'mi300x', label: 'MI300X', default: false },
           { id: 'mi325x', label: 'MI325X', default: false },
@@ -51,7 +52,7 @@ const Wan2_2ConfigGenerator = () => {
         title: 'Sequence Parallelism',
         items: [
           { id: 'off', label: 'Standard', default: true },
-          { id: 'on', label: 'Best Practice (4 GPUs)', default: false }
+          { id: 'on', label: 'Best Practice', default: false }
         ]
       }
     },
@@ -76,7 +77,7 @@ const Wan2_2ConfigGenerator = () => {
     },
 
     generateCommand: function(values) {
-      const { task, modelsize, selectedLoraPath, bestPractice } = values;
+      const { hardware, task, modelsize, selectedLoraPath, bestPractice } = values;
       const configKey = `${task}-${modelsize}`;
       const config = this.modelConfigs[configKey];
 
@@ -87,10 +88,19 @@ const Wan2_2ConfigGenerator = () => {
   --dit-layerwise-offload true`;
       // Add Best Practice parameters if enabled
       if (bestPractice === 'on') {
-        command += ` \\
+        if (hardware === 'b300') {
+          command += ` \\
+  --tp-size 2 \\
+  --num-gpus 8 \\
+  --sp-degree 2 \\
+  --ulysses-degree 2 \\
+  --enable-cfg-parallel`;
+        } else {
+          command += ` \\
   --num-gpus 4 \\
   --ulysses-degree 2 \\
   --enable-cfg-parallel`;
+        }
       }
 
       // Only add --lora-path if a LoRA is selected and it's not 'none'

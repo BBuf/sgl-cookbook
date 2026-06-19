@@ -132,6 +132,52 @@ families:
             - '4'
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+          prefill: null
+          decode: null
+        - name: speculative-mtp
+          attributes:
+            nodes: single
+            optimization: low-latency
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --speculative-algo
+            - NEXTN
+            - --speculative-num-steps
+            - '3'
+            - --speculative-eagle-topk
+            - '1'
+            - --speculative-num-draft-tokens
+            - '4'
+            - --mamba-scheduler-strategy
+            - extra_buffer
+          prefill: null
+          decode: null
       MI300X:
         configurations:
         - name: default
@@ -391,11 +437,13 @@ families:
           quantized_model_path: null
           engine:
             env_vars: {}
-            tp: 2
+            tp: 4
             dp: null
             ep: null
             enable_dp_attention: null
-            extra_args: []
+            extra_args:
+            - --attention-backend
+            - flashinfer
           prefill: null
           decode: null
         - name: speculative-mtp
@@ -406,11 +454,13 @@ families:
           quantized_model_path: null
           engine:
             env_vars: {}
-            tp: 2
+            tp: 4
             dp: null
             ep: null
             enable_dp_attention: null
             extra_args:
+            - --attention-backend
+            - flashinfer
             - --speculative-algo
             - NEXTN
             - --speculative-num-steps
@@ -419,6 +469,8 @@ families:
             - '1'
             - --speculative-num-draft-tokens
             - '4'
+            - --mamba-scheduler-strategy
+            - extra_buffer
           prefill: null
           decode: null
       MI300X:
@@ -612,7 +664,7 @@ families:
           quantized_model_path: null
           engine:
             env_vars: {}
-            tp: 2
+            tp: 4
             dp: null
             ep: null
             enable_dp_attention: null
@@ -633,7 +685,7 @@ families:
           quantized_model_path: null
           engine:
             env_vars: {}
-            tp: 2
+            tp: 4
             dp: null
             ep: null
             enable_dp_attention: null
@@ -652,5 +704,7 @@ families:
             - '1'
             - --speculative-num-draft-tokens
             - '4'
+            - --mamba-scheduler-strategy
+            - extra_buffer
           prefill: null
           decode: null

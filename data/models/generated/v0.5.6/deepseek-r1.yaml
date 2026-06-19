@@ -243,6 +243,103 @@ families:
             - '4'
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --enable-symm-mem
+          prefill: null
+          decode: null
+        - name: high-throughput-dp
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: 8
+            ep: null
+            enable_dp_attention: true
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --enable-symm-mem
+          prefill: null
+          decode: null
+        - name: high-throughput-ep
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 8
+            enable_dp_attention: null
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --enable-symm-mem
+          prefill: null
+          decode: null
+        - name: speculative-mtp
+          attributes:
+            nodes: single
+            optimization: low-latency
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: &id002
+              SGLANG_ENABLE_SPEC_V2: '1'
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --enable-symm-mem
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - '3'
+            - --speculative-eagle-topk
+            - '1'
+            - --speculative-num-draft-tokens
+            - '4'
+            - --mem-fraction-static
+            - '0.85'
+          prefill: null
+          decode: null
   - name: DeepSeek-R1-0528-FP4
     model_path: nvidia/DeepSeek-R1-0528-FP4-v2
     attributes:
@@ -397,6 +494,116 @@ families:
             extra_args:
             - --kv-cache-dtype
             - fp8_e4m3
+            - --enable-symm-mem
+            - --speculative-algorithm
+            - EAGLE
+            - --speculative-num-steps
+            - '3'
+            - --speculative-eagle-topk
+            - '1'
+            - --speculative-num-draft-tokens
+            - '4'
+          prefill: null
+          decode: null
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp4
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --mem-fraction-static
+            - '0.85'
+            - --enable-symm-mem
+          prefill: null
+          decode: null
+        - name: high-throughput-dp
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp4
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: 8
+            ep: null
+            enable_dp_attention: true
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --mem-fraction-static
+            - '0.85'
+            - --enable-symm-mem
+          prefill: null
+          decode: null
+        - name: high-throughput-ep
+          attributes:
+            nodes: single
+            optimization: high-throughput
+            quantization: fp4
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 8
+            enable_dp_attention: null
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --mem-fraction-static
+            - '0.85'
+            - --enable-symm-mem
+          prefill: null
+          decode: null
+        - name: speculative-mtp
+          attributes:
+            nodes: single
+            optimization: low-latency
+            quantization: fp4
+          quantized_model_path: null
+          engine:
+            env_vars: *id002
+            tp: 8
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --kv-cache-dtype
+            - fp8_e4m3
+            - --attention-backend
+            - flashinfer
+            - --enforce-disable-flashinfer-allreduce-fusion
+            - --moe-runner-backend
+            - flashinfer_cutlass
+            - --mem-fraction-static
+            - '0.85'
             - --enable-symm-mem
             - --speculative-algorithm
             - EAGLE

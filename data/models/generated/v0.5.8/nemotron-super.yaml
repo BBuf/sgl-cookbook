@@ -88,3 +88,45 @@ families:
             - bf16
           prefill: null
           decode: null
+      B300:
+        configurations:
+        - name: default-kv-fp8
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 4
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --trust-remote-code
+            - --kv-cache-dtype
+            - fp8_e4m3
+          prefill: null
+          decode: null
+        - name: default-kv-bf16
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: bf16
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 4
+            dp: null
+            ep: null
+            enable_dp_attention: null
+            extra_args:
+            - --attention-backend
+            - flashinfer
+            - --trust-remote-code
+            - --kv-cache-dtype
+            - bf16
+          prefill: null
+          decode: null

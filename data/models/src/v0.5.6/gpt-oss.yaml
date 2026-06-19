@@ -8,6 +8,14 @@ defaults:
     H100: { tp: 8 }
     H200: { tp: 8 }
     B200: { tp: 8 }
+    B300:
+      tp: 8
+      extra_args:
+        - --attention-backend
+        - triton
+        - --moe-runner-backend
+        - triton
+        - --enforce-disable-flashinfer-allreduce-fusion
   configurations:
     - name: default
       nodes: single

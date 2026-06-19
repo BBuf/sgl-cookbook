@@ -8,6 +8,7 @@ defaults:
   hardware:
     H200: { tp: 4 }
     B200: { tp: 4 }
+    B300: { tp: 4, extra_args: ["--attention-backend", "flashinfer"] }
   configurations:
     - name: default-kv-fp8
       nodes: single
