@@ -47,6 +47,10 @@ vendors:
     name: Xiaomi
     huggingface_org: XiaomiMiMo
 
+  meituan-longcat:
+    name: Meituan LongCat
+    huggingface_org: meituan-longcat
+
   # Diffusion Model Vendors
   black-forest-labs:
     name: Black Forest Labs

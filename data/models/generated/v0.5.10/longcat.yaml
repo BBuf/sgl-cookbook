@@ -1,0 +1,44 @@
+vendor: meituan-longcat
+families:
+- name: LongCat-2.0
+  description: LongCat-2.0 1.6T-parameter sparse MoE model with LongCat Sparse Attention and n-gram embeddings
+  models:
+  - name: LongCat-2.0-FP8
+    model_path: meituan-longcat/LongCat-2.0-FP8
+    attributes:
+      llm:
+        thinking_capability: hybrid
+        tool_parser: null
+        reasoning_parser: null
+        chat_template: null
+    hardware:
+      B300:
+        configurations:
+        - name: default
+          attributes:
+            nodes: single
+            optimization: balanced
+            quantization: fp8
+          quantized_model_path: null
+          engine:
+            env_vars: {}
+            tp: 8
+            dp: null
+            ep: 8
+            enable_dp_attention: null
+            extra_args:
+            - --trust-remote-code
+            - --max-running-requests
+            - '64'
+            - --mem-fraction-static
+            - '0.92'
+            - --chunked-prefill-size
+            - '2048'
+            - --nsa-prefill-backend
+            - fa3
+            - --kv-cache-dtype
+            - bfloat16
+            - --model-loader-extra-config
+            - '{"enable_multithread_load":true,"num_threads":12}'
+          prefill: null
+          decode: null

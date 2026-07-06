@@ -149,6 +149,17 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'Meituan',
+          items: [
+            {
+              type: 'doc',
+              id: 'autoregressive/Meituan/LongCat-2.0',
+              label: 'LongCat-2.0 [NEW]',
+            },
+          ],
+        },
+        {
+          type: 'category',
           label: 'NVIDIA',
           items: [
             {
